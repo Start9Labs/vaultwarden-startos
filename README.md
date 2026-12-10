@@ -194,7 +194,7 @@ A failure here means the listener is not open — inspect the service logs for s
 
 ## Backups and Restore
 
-The `main` volume is copied wholesale — `sdk.Backups.ofVolumes('main')`. No dump step and nothing excluded.
+The `main` volume is copied without a dump step. The website icon cache (`icon_cache/`) is left out of backups and restores; copies made by earlier backups stay on a reused backup target. Vaultwarden fetches icons again as clients request them.
 
 - **Included:** the vault database with every account and encrypted entry, attachments, the RSA signing keys, and all three config files — including the hashed admin token and any SMTP password.
 - **Restore:** complete, and clients stay logged in because the signing keys come back with everything else.
