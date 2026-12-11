@@ -36,7 +36,8 @@ export const manageSmtp = sdk.Action.withInput(
       return {
         smtp: smtpPrefill({
           selection: 'system',
-          value: { customFrom: smtp.customFrom },
+          // Optional action text fields reject empty strings.
+          value: { customFrom: smtp.customFrom || null },
         }),
       }
     }
@@ -55,7 +56,7 @@ export const manageSmtp = sdk.Action.withInput(
                 host: config.smtp_host,
                 from: config.smtp_from ?? '',
                 username: config.smtp_username ?? '',
-                password: config.smtp_password ?? null,
+                password: config.smtp_password || null,
                 security: {
                   selection: isTls ? 'tls' : 'starttls',
                   value: {

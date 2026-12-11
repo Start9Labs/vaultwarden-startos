@@ -26,7 +26,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
       effects,
       { imageId: 'vaultwarden' },
       sdk.Mounts.of().mountVolume({
-        volumeId: 'main',
+        volume: sdk.volumes.main,
         subpath: null,
         mountpoint: '/data',
         readonly: false,

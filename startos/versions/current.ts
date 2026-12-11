@@ -1,18 +1,18 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '1.37.5:3',
+  version: '1.37.5:4',
   releaseNotes: {
     en_US:
-      'Backups leave out Vaultwarden’s cache of website icons. Copies made by earlier backups stay on the backup target.',
+      'Vaultwarden stops without waiting for a running health check to finish. Backing up to an existing target now deletes the website icons that older backups left there. Vaultwarden fetches icons again as needed.',
     es_ES:
-      'Las copias de seguridad no incluyen la caché de iconos de sitios web de Vaultwarden. Las copias hechas por copias de seguridad anteriores permanecen en el destino.',
+      'Vaultwarden se detiene sin esperar a que termine una comprobación de estado en curso. Al hacer una copia de seguridad en un destino existente, ahora se eliminan los iconos de sitios web que dejaron allí copias anteriores. Vaultwarden vuelve a descargar los iconos cuando hace falta.',
     de_DE:
-      'Sicherungen enthalten den Zwischenspeicher für Website-Symbole von Vaultwarden nicht. Von früheren Sicherungen angelegte Kopien bleiben auf dem Sicherungsziel.',
+      'Vaultwarden wird beendet, ohne auf den Abschluss einer laufenden Statusprüfung zu warten. Beim Sichern auf ein bestehendes Sicherungsziel werden nun die Website-Symbole gelöscht, die ältere Sicherungen dort hinterlassen haben. Vaultwarden lädt Symbole bei Bedarf erneut.',
     pl_PL:
-      'Kopie zapasowe nie obejmują pamięci podręcznej ikon stron Vaultwarden. Kopie utworzone przez wcześniejsze kopie zapasowe pozostają w miejscu docelowym.',
+      'Vaultwarden zatrzymuje się bez czekania na zakończenie trwającego sprawdzania stanu. Utworzenie kopii zapasowej w istniejącej lokalizacji usuwa teraz ikony stron internetowych pozostawione tam przez wcześniejsze kopie. Vaultwarden w razie potrzeby pobiera ikony ponownie.',
     fr_FR:
-      'Les sauvegardes n’incluent pas le cache des icônes de sites de Vaultwarden. Les copies faites par les sauvegardes précédentes restent sur la destination.',
+      'Vaultwarden s’arrête sans attendre la fin d’une vérification d’état en cours. Une sauvegarde vers une destination existante supprime désormais les icônes de sites web laissées par d’anciennes sauvegardes. Vaultwarden télécharge à nouveau les icônes si nécessaire.',
   },
   migrations: {
     up: async () => {},
