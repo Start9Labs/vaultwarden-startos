@@ -14,7 +14,7 @@ export const manifest = setupManifest({
   images: {
     vaultwarden: {
       source: {
-        dockerTag: 'vaultwarden/server:1.37.5-alpine',
+        dockerTag: 'vaultwarden/server:1.38.0-alpine',
       },
       arch: ['x86_64', 'aarch64'],
     },
